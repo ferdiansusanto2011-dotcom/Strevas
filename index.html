@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Strevas</title>
+<meta name="apple-mobile-web-app-title" content="Strevas"><meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="stylesheet" href="style.css"></head><body>
+<main>
+<section class="scr on" id="rec">
+ <div class="brand">Strevas</div>
+ <canvas id="cv"></canvas>
+ <div class="panel">
+  <div class="lbl" style="text-align:center">Waktu</div>
+  <div class="big" id="tm">0:00</div>
+  <div class="row">
+   <div><div class="v" id="ds">0,00</div><div class="lbl">Jarak (km)</div></div>
+   <div><div class="v" id="pc">–:––</div><div class="lbl">Pace (/km)</div></div>
+   <div><div class="v" id="sp">0,0</div><div class="lbl">km/jam</div></div>
+  </div>
+  <div class="chips" id="acts"><button class="on" data-a="lari">🏃 Lari</button><button data-a="sepeda">🚴 Sepeda</button><button data-a="jalan">🚶 Jalan</button><button data-a="hiking">🥾 Hiking</button></div>
+  <div style="display:flex;gap:8px;align-items:center;margin-bottom:10px"><span class="lbl">Target</span><select id="goal" style="flex:1;padding:8px;border-radius:8px;border:1px solid var(--ln);background:var(--card);color:var(--tx);font:inherit"><option value="0">Bebas</option><option value="1">1 km</option><option value="3">3 km</option><option value="5">5 km</option><option value="10">10 km</option><option value="21.1">21,1 km</option></select></div>
+  <div class="prog hide" id="pg"><i id="pgi"></i></div>
+  <div class="btns">
+   <button class="btn" id="bStart">Mulai</button>
+   <button class="btn g hide" id="bPause">Jeda</button>
+   <button class="btn s hide" id="bStop">Berhenti</button>
+  </div>
+  <div class="msg" id="st">Tekan Mulai Lari. Izinkan akses lokasi.</div>
+  <div class="msg"><label><input type="checkbox" id="simc"> Mode simulasi (tanpa GPS, untuk mencoba)</label></div>
+ </div>
+</section>
+<section class="scr" id="his"><div class="top">Riwayat<small>Semua lari tersimpan</small></div><div id="hl"></div></section>
+<section class="scr" id="sta"><div class="top">Statistik<small>Ringkasan lari kamu</small></div><div class="grid" id="sg"></div><div class="card"><div class="lbl">7 hari terakhir (km)</div><div class="bars" id="bars"></div></div></section>
+<section class="scr" id="sum">
+ <div class="top" id="sdate">Ringkasan Lari</div>
+ <canvas id="cv2"></canvas>
+ <div class="panel" style="flex:1">
+  <div class="lbl" style="text-align:center">Waktu tempuh</div>
+  <div class="big" id="s1" style="font-size:34px"></div>
+  <div class="row" style="margin-top:16px">
+   <div><div class="v" id="s2"></div><div class="lbl">Jarak</div></div>
+   <div><div class="v" id="s3"></div><div class="lbl">Pace rata-rata</div></div>
+  </div>
+  <div class="row">
+   <div><div class="v" id="s4"></div><div class="lbl">Kecepatan</div></div>
+   <div><div class="v" id="s5"></div><div class="lbl">Kalori (perkiraan)</div></div>
+  </div>
+  <div id="spl" style="margin-top:14px"></div>
+  <div class="btns" style="margin-top:14px"><button class="btn g" id="bDel">Buang</button><button class="btn" id="bSave">Simpan</button></div>
+ </div>
+</section>
+</main>
+<nav><button class="on" data-t="rec"><b>●</b>Rekam</button><button data-t="his"><b>≡</b>Riwayat</button><button data-t="sta"><b>▮</b>Statistik</button></nav>
+<script src="app.js"></script></body></html>
